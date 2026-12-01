@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>4 Years With သည်းသည်းလေး ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Padauk:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-dark: #0f0814;
+    --card-bg: rgba(255, 255, 255, 0.06);
+    --card-border: rgba(255, 117, 143, 0.25);
+    --primary: #ff4d6d;
+    --secondary: #ff8fa3;
+    --gold: #ffd166;
+    --text-main: #fff0f3;
+    --text-muted: #c9ada7;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: 'Poppins', 'Padauk', sans-serif;
+    background: radial-gradient(circle at top, #240b2c 0%, var(--bg-dark) 75%);
+    color: var(--text-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.7;
+  }
+
+  /* Floating Hearts Background */
+  .hearts-bg {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .floating-heart {
+    position: absolute;
+    bottom: -20px;
+    color: rgba(255, 77, 109, 0.25);
+    animation: floatUp linear infinite;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(0) scale(0.8); opacity: 0; }
+    20% { opacity: 0.6; }
+    100% { transform: translateY(-105vh) scale(1.3); opacity: 0; }
+  }
+    /* Lock Screen */
+  #lock-screen {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(160deg, #1b0924 0%, #0d0512 100%);
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+  }
+  #lock-screen.unlocked {
+    opacity: 0;
+    visibility: hidden;
+  }
+  .lock-icon {
+    font-size: 42px;
+    margin-bottom: 12px;
+    animation: pulse 1.8s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.12); }
+  }
+  .pin-dots {
+    display: flex;
+    gap: 14px;
+    margin: 22px 0 10px;
+  }
+  .dot {
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    border: 2px solid var(--secondary);
+    transition: 0.2s;
+  }
+  .dot.filled {
+    background: var(--primary);
+    border-color: var(--primary);
+    box-shadow: 0 0 10px var(--primary);
+  }
+  .keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 68px);
+    gap: 14px;
+    margin-top: 20px;
+  }
+  .key {
+    height: 68px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    font-size: 22px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .key:active {
+    background: var(--primary);
+    transform: scale(0.92);
+  }
+
+  /* Main Container */
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 460px;
+    margin: 0 auto;
+    padding: 28px 18px 60px;
+  }
+  .badge {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 20px;
+    background: rgba(255, 77, 109, 0.18);
+    border: 1px solid var(--primary);
+    color: var(--secondary);
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+  h1 {
+    font-size: 26px;
+    font-weight: 700;
+    background: linear-gradient(to right, #fff, var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 6px;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
+    padding: 22px 18px;
+    margin-top: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  }
+  .section-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--secondary);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Timer Grid */
+  .timer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    text-align: center;
+  }
+  .time-box {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 12px 4px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .time-num {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--gold);
+    display: block;
+  }
+  .time-label {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  /* LDRS Connection Line */
+  .ldrs-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 6px;
+  }
+  .person {
+    text-align: center;
+    width: 85px;
+  }
+  .avatar {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), #800f2f);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 6px;
+    font-size: 22px;
+    box-shadow: 0 0 15px rgba(255, 77, 109, 0.4);
+  }
+  .connection-line {
+    flex: 1;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, var(--primary) 0, var(--primary) 6px, transparent 6px, transparent 12px);
+    position: relative;
+    margin: 0 8px 18px;
+  }
+  .moving-heart {
+    position: absolute;
+    top: -11px;
+    font-size: 16px;
+    animation: travel 2.5s infinite alternate ease-in-out;
+  }
+  @keyframes travel {
+    0% { left: 0%; }
+    100% { left: calc(100% - 18px); }
+  }
+
+  /* Buttons & Interactive Elements */
+  .btn-main {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--primary), #c9184a);
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(255, 77, 109, 0.35);
+    transition: transform 0.15s;
+  }
+  .btn-main:active { transform: scale(0.97); }
+
+  .reason-display {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+    font-size: 14px;
+    color: #fff;
+  }
+
+  /* Open When Envelopes */
+  .envelope-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .env-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 143, 163, 0.3);
+    border-radius: 14px;
+    padding: 14px 10px;
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    text-align: center;
+    transition: 0.2s;
+  }
+  .env-btn:hover { background: rgba(255, 77, 109, 0.15); }
+  .env-message {
+    margin-top: 12px;
+    padding: 14px;
+    border-radius: 14px;
+    background: rgba(255, 77, 109, 0.12);
+    border-left: 3px solid var(--primary);
+    font-size: 13.5px;
+    display: none;
+  }
+
+  /* Coupons */
+  .coupon {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.28);
+    border: 1px dashed var(--secondary);
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+  }
+  .coupon-btn {
+    padding: 7px 14px;
+    border-radius: 10px;
+    border: none;
+    background: var(--gold);
+    color: #1a0b1e;
+    font-weight: 700;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .coupon-btn.used {
+    background: #4a4e69;
+    color: #ccc;
+    cursor: default;
+  }
+
+  /* Letter Box */
+  .letter-box {
+    font-size: 14px;
+    white-space: pre-line;
+    color: #ffe5ec;
+    min-height: 140px;
+  }
+</style>
+</head>
+    <body>
+<div class="hearts-bg" id="hearts-bg"></div>
+
+<!-- 1. Secret Passcode Lock Screen -->
+<div id="lock-screen">
+  <div class="lock-icon">🔒</div>
+  <h2 style="font-size: 20px;">သည်းသည်းလေး အတွက် သီးသန့်နေရာလေး</h2>
+  <p style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">
+    မောင်တို့ စချစ်ခဲ့တဲ့ နေ့စွဲလေး (ဂဏန်း ၄ လုံး) ရိုက်ထည့်ပါ
+  </p>
+  <div class="pin-dots" id="pin-dots">
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+  </div>
+  <p id="pin-error" style="font-size: 12px; color: #ff758f; height: 18px;"></p>
+
+  <div class="keypad">
+    <button class="key" onclick="pressKey('1')">1</button>
+    <button class="key" onclick="pressKey('2')">2</button>
+    <button class="key" onclick="pressKey('3')">3</button>
+    <button class="key" onclick="pressKey('4')">4</button>
+    <button class="key" onclick="pressKey('5')">5</button>
+    <button class="key" onclick="pressKey('6')">6</button>
+    <button class="key" onclick="pressKey('7')">7</button>
+    <button class="key" onclick="pressKey('8')">8</button>
+    <button class="key" onclick="pressKey('9')">9</button>
+    <div></div>
+    <button class="key" onclick="pressKey('0')">0</button>
+    <button class="key" onclick="clearPin()" style="font-size: 16px;">⌫</button>
+  </div>
+</div>
+
+<!-- Main App Content -->
+<div class="container">
+  <div style="text-align: center;">
+    <span class="badge">02 . 12 . 2022 — 02 . 12 . 2026</span>
+    <h1>Happy 4th Anniversary<br>သည်းသည်းလေး ❤️</h1>
+    <p style="font-size: 13px; color: var(--text-muted);">
+      မောင်နဲ့ သည်းသည်းလေးတို့ရဲ့ ရက်ပေါင်း ၁,၄၆၁ ရက်ပြည့် အမှတ်တရ
+    </p>
+  </div>
+
+  <!-- 2. Live Love Counter -->
+  <div class="card">
+    <div class="section-title">⏳ မောင်တို့ ချစ်ခဲ့ကြတဲ့ အချိန်တွေ</div>
+    <div class="timer-grid">
+      <div class="time-box">
+        <span class="time-num" id="days">1461</span>
+        <span class="time-label">ရက်ပေါင်း</span>
+      </div>
+      <div class="time-box">
+        <span class="time-num" id="hours">00</span>
+        <span class="time-label">နာရီ</span>
+      </div>
+      <div class="time-box">
+        <span class="time-num" id="minutes">00</span>
+        <span class="time-label">မိနစ်</span>
+      </div>
+      <div class="time-box">
+        <span class="time-num" id="seconds">00</span>
+        <span class="time-label">စက္ကန့်</span>
+      </div>
+    </div>
+  </div>
+    <!-- 3. LDRS Connection Radar -->
+  <div class="card">
+    <div class="section-title">🌏 အဝေးရောက်နေပေမယ့် နှလုံးသားချင်း အနီးဆုံး</div>
+    <div class="ldrs-box">
+      <div class="person">
+        <div class="avatar">👦🏻</div>
+        <div style="font-size: 13px; font-weight: 600;">မောင်</div>
+      </div>
+      <div class="connection-line">
+        <span class="moving-heart">💌</span>
+      </div>
+      <div class="person">
+        <div class="avatar">👧🏻</div>
+        <div style="font-size: 13px; font-weight: 600;">သည်းသည်းလေး</div>
+      </div>
+    </div>
+    <p style="text-align: center; font-size: 12.5px; color: var(--text-muted); margin-top: 6px;">
+      "မိုင်တွေ ဘယ်လောက်ပဲ ခြားနေပါစေ မောင့်ရင်ခုန်သံတိုင်းက သည်းသည်းလေး ဆီမှာပဲ ရှိနေတာပါ"
+    </p>
+  </div>
+
+  <!-- 4. Reasons Why I Love You -->
+  <div class="card">
+    <div class="section-title">💖 သည်းသည်းလေးကို မောင် ဘာလို့ချစ်ရလဲဆိုရင်...</div>
+    <div class="reason-display" id="reason-text">
+      အောက်က ခလုတ်လေးကို နှိပ်ကြည့်ပါဦး သည်းသည်းလေး...
+    </div>
+    <button class="btn-main" onclick="showRandomReason()">နောက်တစ်ခု ထပ်ကြည့်မယ် ✨</button>
+  </div>
+
+  <!-- 5. Open When... Envelopes -->
+  <div class="card">
+    <div class="section-title">✉️ သည်းသည်းလေး အတွက် စာအိတ်လေးများ</div>
+    <div class="envelope-grid">
+      <button class="env-btn" onclick="openEnv(0)">🥺 မောင့်ကို လွမ်းတဲ့အခါ</button>
+      <button class="env-btn" onclick="openEnv(1)">😢 စိတ်ညစ်နေတဲ့ အခါ</button>
+      <button class="env-btn" onclick="openEnv(2)">😠 မောင့်ကို စိတ်ကောက်တဲ့အခါ</button>
+      <button class="env-btn" onclick="openEnv(3)">🌙 ညဘက် အိပ်မပျော်တဲ့အခါ</button>
+    </div>
+    <div class="env-message" id="env-message"></div>
+  </div>
+
+  <!-- 6. Digital Love Coupons -->
+  <div class="card">
+    <div class="section-title">🎟️ ၄ နှစ်ပြည့် အထူး ကူပွန်ကတ်များ</div>
+    <div class="coupon">
+      <div>
+        <div style="font-size: 13.5px; font-weight: 600;">ချက်ချင်း စိတ်ကောက်ပြေရမယ့် ကူပွန်</div>
+        <div style="font-size: 11px; color: var(--text-muted);">မောင် ဘာအပြစ်မှ မရှိလည်း အရင်ချော့ပါမယ်</div>
+      </div>
+      <button class="coupon-btn" onclick="redeemCoupon(this)">သုံးမယ်</button>
+    </div>
+    <div class="coupon">
+      <div>
+        <div style="font-size: 13.5px; font-weight: 600;">ပြန်တွေ့ရင် မုန့်အဝကျွေးရမယ့် ကူပွန်</div>
+        <div style="font-size: 11px; color: var(--text-muted);">သည်းသည်းလေး စားချင်သမျှ မောင် ဝယ်ကျွေးမယ်</div>
+      </div>
+      <button class="coupon-btn" onclick="redeemCoupon(this)">သုံးမယ်</button>
+    </div>
+    <div class="coupon">
+      <div>
+        <div style="font-size: 13.5px; font-weight: 600;">အလိုလိုက် အကြိုက်ဆောင် ကူပွန်</div>
+        <div style="font-size: 11px; color: var(--text-muted);"> Ccviကျပြီးလို့ မောင်တို့တွေ့ရင် တစ်နေကုန် သည်းသည်းလေး စိတ်တိုင်းကျ နေပေးမယ်</div>
+      </div>
+      <button class="coupon-btn" onclick="redeemCoupon(this)">သုံးမယ်</button>
+    </div>
+  </div>
+
+  <!-- 7. Love Letter -->
+  <div class="card">
+    <div class="section-title">📝 မောင့်ရင်ထဲက စကားလေး...</div>
+    <div class="letter-box" id="love-letter"></div>
+  </div>
+</div>
+<script>
+  // Floating Hearts Generator
+  const heartsBg = document.getElementById('hearts-bg');
+  for (let i = 0; i < 16; i++) {
+    const heart = document.createElement('div');
+    heart.className = 'floating-heart';
+    heart.innerHTML = '❤️';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.fontSize = (Math.random() * 14 + 10) + 'px';
+    heart.style.animationDuration = (Math.random() * 6 + 6) + 's';
+    heart.style.animationDelay = (Math.random() * 5) + 's';
+    heartsBg.appendChild(heart);
+  }
+
+  // 1. Passcode Logic (0212)
+  let currentPin = "";
+  const correctPin = "0212";
+
+  function pressKey(num) {
+    if (currentPin.length < 4) {
+      currentPin += num;
+      updateDots();
+      if (currentPin.length === 4) {
+        if (currentPin === correctPin) {
+          document.getElementById('lock-screen').classList.add('unlocked');
+          startTypewriter();
+        } else {
+          document.getElementById('pin-error').innerText = "Passcode မှားနေတယ်နော် သည်းသည်းလေး (0212)";
+          setTimeout(() => {
+            currentPin = "";
+            updateDots();
+            document.getElementById('pin-error').innerText = "";
+          }, 1000);
+        }
+      }
+    }
+  }
+
+  function clearPin() {
+    currentPin = currentPin.slice(0, -1);
+    updateDots();
+  }
+
+  function updateDots() {
+    const dots = document.querySelectorAll('.dot');
+    dots.forEach((dot, idx) => {
+      dot.classList.toggle('filled', idx < currentPin.length);
+    });
+  }
+
+  // 2. Live Love Counter (From Dec 2, 2022)
+  const startDate = new Date("2022-12-02T00:00:00").getTime();
+
+  function updateTimer() {
+    const now = new Date().getTime();
+    const diff = now - startDate;
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+    document.getElementById('days').innerText = days;
+    document.getElementById('hours').innerText = String(hours).padStart(2, '0');
+    document.getElementById('minutes').innerText = String(minutes).padStart(2, '0');
+    document.getElementById('seconds').innerText = String(seconds).padStart(2, '0');
+  }
+  setInterval(updateTimer, 1000);
+  updateTimer();
+
+  // 4. Reasons Why I Love You
+  const reasons = [
+    "အဝေးမှာ ရှိနေတာတောင် မောင့်အပေါ် အမြဲတမ်း နားလည်မှု အပြည့်ပေးနိုင်လို့ပါ ❤️",
+    "သည်းသည်းလေးရဲ့ အသံလေး ကြားလိုက်ရရုံနဲ့ မောင့်ရဲ့ တစ်နေ့တာ အမောတွေ အကုန်ပြေပျောက်သွားလို့ပါ 🥰",
+    "စိတ်ကောက်ရင်တောင် ချစ်စရာကောင်းနေပြီး မောင့်ကို အမြဲဂရုစိုက်ပေးတတ်လို့ပါ 🥺",
+    "၄ နှစ်လုံးလုံး ဘယ်လိုအခက်အခဲပဲ ကြုံကြုံ မောင့်လက်ကို မလွှတ်ဘဲ အတူရှိပေးခဲ့လို့ပါ 🤝",
+    "မောင့်ဘဝရဲ့ အနာဂတ် အိပ်မက်တိုင်းမှာ သည်းသည်းလေးက မရှိမဖြစ် အရေးပါဆုံး ဖြစ်နေလို့ပါ ✨",
+    "သည်းသည်းလေး ပြုံးရယ်နေတာလေးကို မြင်ရရင် မောင့်ကမ္ဘာကြီး တစ်ခုလုံး လင်းလက်သွားသလို ခံစားရလို့ပါ 🌸"
+  ];
+  let lastIdx = -1;
+
+  function showRandomReason() {
+    let idx;
+    do {
+      idx = Math.floor(Math.random() * reasons.length);
+    } while (idx === lastIdx);
+    lastIdx = idx;
+    document.getElementById('reason-text').innerText = reasons[idx];
+  }
+
+  // 5. Open When Envelopes
+  const envLetters = [
+    "သည်းသည်းလေး မောင့်ကို လွမ်းနေပြီလား... မောင်လည်း သည်းသည်းလေးကို အချိန်တိုင်း သတိရနေတာပါ။ အခုချိန် လူချင်း အဝေးမှာ ရှိနေပေမယ့် မကြာခင် သည်းသည်းလေး အနားကို အရောက်လာပြီး တင်းတင်းကျပ်ကျပ် ဖက်ထားပေးမယ်နော်။",
+    "ဘာတွေများ စိတ်ညစ်စရာ ရှိနေလဲ သည်းသည်းလေးရယ်... အရာအားလုံးကို တစ်ယောက်တည်း ကြိတ်မှိတ် ခံစားမနေပါနဲ့နော်။ မောင့်ဆီ အချိန်မရွေး ဖုန်းဆက်ပြီး ရင်ဖွင့်လို့ရတယ်၊ မောင် အမြဲတမ်း သည်းသည်းလေး ဘက်မှာ ရှိနေပေးမယ်။",
+    "ဟော... မောင့်ကလေးလေး စိတ်ကောက်နေပြီလား။ မောင် မှားသွားတာ ရှိရင် တောင်းပန်ပါတယ်နော်။ မောင့်ကို အကြာကြီး စိတ်မဆိုးပါနဲ့၊ သည်းသည်းလေး စိတ်ကောက်ရင် မောင် ဘာမှ လုပ်ချင်ကိုင်ချင်စိတ် မရှိတော့လို့ပါ။",
+    "ညဘက် အိပ်မပျော်ဘဲ အတွေးတွေ များနေပြီလား... မျက်လုံးလေး မှိတ်ပြီး မောင် သည်းသည်းလေး အနားမှာ ရှိနေတယ်လို့ တွေးလိုက်နော်။ မနက်ဖြန်ကျရင် အားအင်အပြည့်နဲ့ နိုးထနိုင်ဖို့ အခုတော့ အေးအေးချမ်းချမ်း အိပ်လိုက်ပါဦး သည်းသည်းလေးရဲ့"
+  ];
+
+  function openEnv(index) {
+    const box = document.getElementById('env-message');
+    box.style.display = 'block';
+    box.innerText = envLetters[index];
+  }
+
+  // 6. Redeem Coupon
+  function redeemCoupon(btn) {
+    if (!btn.classList.contains('used')) {
+      btn.classList.add('used');
+      btn.innerText = "သုံးပြီးပါပြီ ✓";
+      alert("ကူပွန်လေးကို အသုံးပြုလိုက်ပါပြီ! Screenshot ရိုက်ပြီး မောင့်ဆီ ပို့လိုက်နော် ❤️");
+    }
+  }
+
+  // 7. Typewriter Love Letter
+  const letterText = `သည်းသည်းလေး ရေ...
+
+၂.၁၂.၂၀၂၂ ကနေ စခဲ့တဲ့ မောင်တို့ရဲ့ ခရီးလေးက အခုဆို ၄ နှစ်တောင် ပြည့်သွားပြီနော်။ 
+
+အဝေးတစ်နေရာစီမှာ နေနေရတဲ့ LDRS ဘဝမှာ အတူရှိချင်ပေမယ့် မရှိနိုင်တဲ့ အချိန်တွေ၊ ဖုန်း Screen လေးကနေပဲ တစ်ယောက်မျက်နှာ တစ်ယောက် ကြည့်ပြီး လွမ်းခဲ့ရတဲ့ ညတွေ အများကြီး ရှိခဲ့ပေမယ့် သည်းသည်းလေးက မောင့်အပေါ် အမြဲတမ်း သစ္စာရှိရှိနဲ့ နားလည်ပေးခဲ့လို့ ကျေးဇူးအများကြီး တင်ပါတယ်။
+
+အတူရိုက်ထားတဲ့ ဓာတ်ပုံလေးတွေ အများကြီးမရှိသေးပေမယ့် မောင့်ရင်ထဲမှာတော့ သည်းသည်းလေးရဲ့ ပုံရိပ်တွေက အမြဲတမ်း အပြည့်နေရာယူထားပြီးသားပါ။
+
+နောင်နှစ်ပေါင်းများစွာတိုင်အောင် ဒီလိုပဲ လက်တွဲမဖြုတ်ဘူးနော်။ မောင် ကိုရီးယားကနေ ပြန်လာရင် လက်ထပ်ကြမယ်နော်။ 
+
+4 Years Anniversary မှာ ပျော်ရွှင်ပါစေ သည်းသည်းလေး... မောင် အရမ်းချစ်တယ် ❤️`;
+
+  let charIndex = 0;
+  function startTypewriter() {
+    const target = document.getElementById('love-letter');
+    function type() {
+      if (charIndex < letterText.length) {
+        target.innerHTML += letterText.charAt(charIndex);
+        charIndex++;
+        setTimeout(type, 38);
+      }
+    }
+    type();
+  }
+</script>
+</body>
+</html>
+  
